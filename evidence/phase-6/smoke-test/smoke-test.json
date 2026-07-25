@@ -1,0 +1,99 @@
+{
+  "test": "ArcVault Phase 6 controlled on-chain smoke test",
+  "executed_at": "2026-07-21T22:06:15Z",
+  "chain_id": 5042002,
+  "rpc_url": "https://rpc.testnet.arc.network",
+  "contract_address": "0x653921b0d95B7675f815cB38Bb14F0bCB21506b1",
+  "user_a": "0xc365D3ECad4FC49fcD4AaaD9c559602975A7Ca15 (deployer/owner)",
+  "unauthorized_caller": "0xB7E85ddBE4C6e159AbEC46762173067d53e74a88 (guardian)",
+  "amounts": {
+    "daily_amount_base_units": 10000,
+    "daily_amount_human": "0.01 USDC",
+    "platform_fee_base_units": 15000,
+    "platform_fee_human": "0.015 USDC",
+    "approve_amount_base_units": 25000,
+    "total_pulled_at_create_base_units": 25000,
+    "total_pulled_at_create_human": "0.025 USDC"
+  },
+  "transactions": [
+    {
+      "step": "1. USDC approve (exact: daily + fee)",
+      "tx_hash": "0x4f8887215f26a4c4573b17ac9031854e84041930bc0dfc927f1ddfadda2f3b69",
+      "status": "0x1",
+      "gas_used": 55426,
+      "gas_cost_native_18dec": 0.001191659,
+      "note": "approve(vault, 25000). allowance verified 0 -> 25000."
+    },
+    {
+      "step": "2. createChallenge",
+      "tx_hash": "0xd3d7f1b58cfaa824d069ca568ed46eab1bdc326efdba6ed2eab4319615c22c13",
+      "status": "0x1",
+      "gas_used": 288746,
+      "gas_cost_native_18dec": 0.006208039,
+      "challenge_id": 1,
+      "events": ["ChallengeCreated emitted"],
+      "note": "daily=10000, requiredDays=2, windowDays=2, expectedFee=15000. Pulled 25000 (10000 principal + 15000 fee). nextChallengeId 1 -> 2."
+    },
+    {
+      "step": "4. same-day deposit (expected revert)",
+      "method": "eth_call depositForToday(1) from deployer",
+      "result": "REVERT 0xa7291996",
+      "decoded": "AlreadyDepositedToday()",
+      "expected": true,
+      "note": "createChallenge credits day-1 deposit; a second deposit same UTC day correctly reverts."
+    },
+    {
+      "step": "5. unauthorized deposit by guardian (expected revert)",
+      "method": "eth_call depositForToday(1) from guardian",
+      "result": "REVERT 0x7c1e4307",
+      "decoded": "NotChallengeOwner()",
+      "expected": true,
+      "note": "isolation: only the challenge owner may deposit; guardian correctly rejected."
+    },
+    {
+      "step": "6. withdrawAll(1) early-exit",
+      "tx_hash": "0xffd7d808eb06e672d7c464991fe0bf0cfd9a50826003e973eb9117eec5763c74",
+      "status": "0x1",
+      "gas_used": 88689,
+      "gas_cost_native_18dec": 0.0019068135,
+      "events": ["ChallengeClosed (EarlyExit)", "PrincipalWithdrawn"],
+      "note": "returned 10000 principal to deployer; status -> Closed; activeChallengeOf -> 0."
+    }
+  ],
+  "state_before": {
+    "deployer_usdc_balance": 1902097,
+    "vault_usdc_balance": 0,
+    "allowance": 0,
+    "accounting": [0, 0, 0],
+    "next_challenge_id": 1
+  },
+  "state_after": {
+    "deployer_usdc_balance": 1877790,
+    "vault_usdc_balance": 15000,
+    "allowance": 0,
+    "accounting": [15000, 0, 15000],
+    "next_challenge_id": 2,
+    "active_challenge_of_deployer": 0
+  },
+  "accounting_reconciliation": {
+    "invariant_tokenBal_equals_totalPrincipal_plus_accruedFees": true,
+    "vault_actual_usdc_equals_accounting_tokenBal": true,
+    "total_user_principal_returned_to_zero": true,
+    "accrued_fees_retained_15000": true,
+    "deployer_usdc_delta": 24307,
+    "deployer_usdc_delta_breakdown": "fee 15000 + gas 9307 (Arc Testnet native gas token IS USDC; gas deducted from same balance)",
+    "principal_returned_on_withdraw": 10000,
+    "net_economic_loss_to_user": "0.015 USDC (the non-refundable platform fee) + gas",
+    "conclusion": "Accounting invariant holds. Principal fully returned. Fee correctly retained. No funds unaccounted for."
+  },
+  "revert_selectors_observed": {
+    "0xa7291996": "AlreadyDepositedToday()",
+    "0x7c1e4307": "NotChallengeOwner()"
+  },
+  "pause_state": {
+    "creation_paused": false,
+    "deposits_paused": false,
+    "note": "Contract NOT left paused (step 45 requirement met)."
+  },
+  "verdict": "PASS — all material smoke checks passed: approval, challenge creation, event emission, same-day deposit guard, unauthorized-caller isolation, withdrawal, and accounting reconciliation. No meaningful-value funds used (0.025 USDC testnet)."
+}

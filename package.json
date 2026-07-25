@@ -1,0 +1,46 @@
+{
+  "name": "arcvault",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ArcVault self-custodial onchain saving habit DApp",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.20.0 <21",
+    "pnpm": "9.15.9"
+  },
+  "scripts": {
+    "dev": "pnpm dev:web",
+    "dev:web": "pnpm --filter @arcvault/web dev",
+    "preview:public": "pnpm --filter @arcvault/web start:public",
+    "build": "pnpm build:web && pnpm contracts:build",
+    "build:web": "pnpm --filter @arcvault/web build",
+    "lint": "pnpm lint:web",
+    "lint:web": "pnpm --filter @arcvault/web lint",
+    "typecheck": "pnpm typecheck:web && pnpm --filter @arcvault/contracts typecheck",
+    "typecheck:web": "pnpm --filter @arcvault/web typecheck",
+    "format": "prettier --write . && pnpm contracts:fmt",
+    "format:check": "prettier --check . && pnpm contracts:fmt:check",
+    "test": "pnpm contracts:test",
+    "test:contracts": "pnpm contracts:test",
+    "contracts:build": "forge build --root contracts",
+    "contracts:test": "forge test --root contracts",
+    "contracts:fmt": "forge fmt --root contracts",
+    "contracts:fmt:check": "forge fmt --root contracts --check",
+    "contracts:artifacts": "pnpm contracts:build && python3 scripts/generate-abi.py",
+    "contracts:anvil": "anvil",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build:web && pnpm contracts:build && pnpm contracts:test"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@foundry-rs/forge": "1.7.1",
+    "prettier": "3.9.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.18",
+      "vite": "6.4.3",
+      "sharp": "0.35.0"
+    }
+  }
+}

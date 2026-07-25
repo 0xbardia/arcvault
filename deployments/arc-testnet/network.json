@@ -1,0 +1,32 @@
+{
+  "network_name": "Arc Testnet",
+  "chain_id": 5042002,
+  "rpc_url": "https://rpc.testnet.arc.network",
+  "explorer_url": "https://testnet.arcscan.app",
+  "explorer_type": "blockscout",
+  "explorer_api_v2": "https://testnet.arcscan.app/api/v2",
+  "explorer_api_v1": "https://testnet.arcscan.app/api",
+  "verification_method": "forge script --verify --verifier blockscout --verifier-url https://testnet.arcscan.app/api/",
+  "native_gas_token": "USDC",
+  "native_gas_decimals": 18,
+  "erc20_gas_decimals": 6,
+  "evm_hardfork": "Osaka",
+  "evm_version_targeted_for_compile": "cancun",
+  "finality": "sub-second deterministic",
+  "usdc_address": "0x3600000000000000000000000000000000000000",
+  "usdc_decimals": 6,
+  "usdc_name": "USDC",
+  "usdc_symbol": "USDC",
+  "usdc_verified_sources": [
+    "https://docs.arc.io/arc/references/contract-addresses.md",
+    "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+  ],
+  "faucet_url": "https://faucet.circle.com",
+  "rpc_verified_at": "2026-07-21T20:54:11Z",
+  "chain_id_verified_via": "cast chain-id --rpc-url https://rpc.testnet.arc.network",
+  "usdc_verified_via": "cast call (name=USDC, symbol=USDC, decimals=6) + bytecode 1798 bytes present",
+  "block_number_at_deployment": 52974409,
+  "gas_price_at_deployment_gwei": 21.5,
+  "sources_fetched_live": true,
+  "network_notes": "Arc Testnet uses USDC as the native gas token at 18 decimals (not ETH). ArcVault treats USDC as an ERC-20 at 6 decimals for vault accounting; gas is paid separately in the 18-dec native token. Osaka hardfork VM; bytecode targeted at Cancun EVM version and confirmed forward-compatible."
+}

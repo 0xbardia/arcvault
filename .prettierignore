@@ -1,0 +1,17 @@
+.next
+.playwright-cli
+contracts/cache
+contracts/lib
+contracts/node_modules
+contracts/out
+coverage
+dist
+docs/edge-case-matrix.md
+docs/mvp-scope.md
+docs/phase-1-report.md
+docs/product-specification.md
+docs/state-machine.md
+docs/threat-model.md
+evidence/phase-7/runtime-repair/wallet-harness.js
+node_modules
+pnpm-lock.yaml

@@ -1,0 +1,14 @@
+{
+  "date": "2026-07-21",
+  "framework": "Next.js 16 App Router with React 19 and Tailwind CSS 4",
+  "font_stack": "Provisional Arial and Helvetica stack in apps/web/src/app/globals.css",
+  "palette": "Provisional six-token dark bootstrap palette in apps/web/src/app/globals.css",
+  "motion": "motion-cut; no animation dependency installed",
+  "spacing": "Tailwind utilities; no semantic scale before Phase 3",
+  "preserve": [
+    "strict TypeScript",
+    "Web3 provider boundary",
+    "no-configuration placeholder runtime",
+    "Phase 1 and Phase 2 documentation"
+  ]
+}

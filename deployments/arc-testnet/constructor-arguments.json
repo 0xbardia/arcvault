@@ -1,0 +1,45 @@
+{
+  "contract_name": "ArcVault",
+  "contract_address": "0x653921b0d95B7675f815cB38Bb14F0bCB21506b1",
+  "chain_id": 5042002,
+  "constructor_signature": "constructor(address,address,address,address,uint256)",
+  "constructor_inputs": [
+    {
+      "name": "usdcAddress",
+      "type": "address",
+      "value": "0x3600000000000000000000000000000000000000",
+      "description": "Official Arc Testnet USDC"
+    },
+    {
+      "name": "ownerAddress",
+      "type": "address",
+      "value": "0xc365D3ECad4FC49fcD4AaaD9c559602975A7Ca15",
+      "description": "Contract admin (owner role)"
+    },
+    {
+      "name": "guardianAddress",
+      "type": "address",
+      "value": "0xB7E85ddBE4C6e159AbEC46762173067d53e74a88",
+      "description": "Pause-only guardian role"
+    },
+    {
+      "name": "treasuryAddress",
+      "type": "address",
+      "value": "0x368202b0634E901f5376aB72b05b91DF5B3DfBEa",
+      "description": "Fee-withdrawal treasury role"
+    },
+    {
+      "name": "platformFee",
+      "type": "uint256",
+      "value": 15000,
+      "value_human_readable": "0.015 USDC (6-decimal base units)",
+      "description": "Initial vault-creation fee in USDC base units; <= MAX_FEE (1_000_000)"
+    }
+  ],
+  "encoded_calldata": "0x0000000000000000000000003600000000000000000000000000000000000000000000000000000000000000c365d3ecad4fc49fcd4aaad9c559602975a7ca15000000000000000000000000b7e85ddbe4c6e159abec46762173067d53e74a88000000000000000000000000368202b0634e901f5376ab72b05b91df5b3dfbea0000000000000000000000000000000000000000000000000000000000003a98",
+  "explorer_decoded_url": "https://testnet.arcscan.app/address/0x653921b0d95B7675f815cB38Bb14F0bCB21506b1/read-contract",
+  "verification": {
+    "explorer_reported_constructor_args_match": true,
+    "blockscout_reported_calldata": "0x0000000000000000000000003600000000000000000000000000000000000000000000000000000000000000c365d3ecad4fc49fcd4aaad9c559602975a7ca15000000000000000000000000b7e85ddbe4c6e159abec46762173067d53e74a88000000000000000000000000368202b0634e901f5376ab72b05b91df5b3dfbea0000000000000000000000000000000000000000000000000000000000003a98"
+  }
+}

@@ -1,0 +1,28 @@
+# GitHub publication pack baseline
+
+- Working directory: repository root
+- Branch: `main`
+- Required starting HEAD: `daedebf12afb11de3371815598219b3bc5a21ed3`
+- Verified starting HEAD: `daedebf12afb11de3371815598219b3bc5a21ed3` (ancestor of current HEAD `5be79f3`)
+- Continuation commits from this same publication phase:
+  - `aa8bdf4` docs: rewrite public project readme
+  - `b0ce4f4` docs: add contribution security and development guides
+  - `377102a` ci: add public quality and contract workflows
+  - `2bc3802` docs: curate public screenshots
+  - `66968f6` fix: update postcss security override
+  - `5be79f3` fix(web): keep provider boundary safe on clean clones
+- Starting tracked files: 237
+- Starting working tree: clean
+- Staged files: none
+- Untracked files: none
+- Repository not pushed: confirmed
+- Starting Solidity hashes (unchanged through all continuation commits):
+  - `ArcVault.sol`: `8d6dbc0c53f9b51502b1f238daa141a7cddc94eb646f1e2332c30a5562d16ddc`
+  - `IArcVault.sol`: `43efe14a03d8b173d16c4de36d6545352423d0acac97fde8d59c6dbd64e288c8`
+  - `ArcVaultErrors.sol`: `25f73a539122d911e2bf0f3a7798e0bada299745f098e5e0be66a645dd40edea`
+  - `ArcVaultTypes.sol`: `19bdfca07d9a4c2055004acb364300baff835854364d94fd06bdc5358c820d55`
+- Starting canonical ABI hash: `fcdc2747d1f5b8185dbb3117411216be9a3a4a90dcf3b21178196232209c0a50`
+- Starting media: 13 tracked captures
+- Current committed docs/images: 4 public screenshots
+- License: MIT, copyright `ArcVault contributors`
+- Real `.env` was not read or copied

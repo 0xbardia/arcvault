@@ -1,0 +1,81 @@
+{
+  "phase": 7,
+  "note": "Transaction reconciliation evidence. IMPORTANT distinction: the transactions below under 'cli_contract_flows_phase6' were executed via cast (command-line) against the live deployed contract during Phase 6, NOT through the browser-wallet UI. They prove the onchain flows the frontend targets work correctly. The 'browser_wallet_ui_run' section is empty because no browser-wallet UI run was performed in this environment — see browser-wallet-e2e.md for the manual checklist.",
+
+  "deployed_contract": {
+    "address": "0x653921b0d95B7675f815cB38Bb14F0bCB21506b1",
+    "chain_id": 5042002,
+    "rpc_url": "https://rpc.testnet.arc.network",
+    "explorer_url": "https://testnet.arcscan.app"
+  },
+
+  "cli_contract_flows_phase6": {
+    "method": "cast (Foundry CLI) — NOT a browser wallet",
+    "wallet_a": "0xc365D3ECad4FC49fcD4AaaD9c559602975A7Ca15 (deployer/owner)",
+    "run_at": "2026-07-21T22:06:15Z",
+    "transactions": [
+      {
+        "action": "approve",
+        "tx_hash": "0x4f8887215f26a4c4573b17ac9031854e84041930bc0dfc927f1ddfadda2f3b69",
+        "status": "0x1",
+        "amount_base_units": 25000,
+        "amount_human": "0.025 USDC",
+        "explorer": "https://testnet.arcscan.app/tx/0x4f8887215f26a4c4573b17ac9031854e84041930bc0dfc927f1ddfadda2f3b69"
+      },
+      {
+        "action": "createChallenge",
+        "tx_hash": "0xd3d7f1b58cfaa824d069ca568ed46eab1bdc326efdba6ed2eab4319615c22c13",
+        "status": "0x1",
+        "gas_used": 288746,
+        "challenge_id": 1,
+        "daily_amount_base": 10000,
+        "fee_base": 15000,
+        "explorer": "https://testnet.arcscan.app/tx/0xd3d7f1b58cfaa824d069ca568ed46eab1bdc326efdba6ed2eab4319615c22c13"
+      },
+      {
+        "action": "withdrawAll",
+        "tx_hash": "0xffd7d808eb06e672d7c464991fe0bf0cfd9a50826003e973eb9117eec5763c74",
+        "status": "0x1",
+        "principal_returned_base": 10000,
+        "principal_returned_human": "0.01 USDC",
+        "explorer": "https://testnet.arcscan.app/tx/0xffd7d808eb06e672d7c464991fe0bf0cfd9a50826003e973eb9117eec5763c74"
+      }
+    ],
+    "expected_reverts_confirmed": [
+      {
+        "case": "same-day duplicate deposit",
+        "selector": "0xa7291996",
+        "decoded": "AlreadyDepositedToday()"
+      },
+      {
+        "case": "unauthorized deposit by non-owner",
+        "selector": "0x7c1e4307",
+        "decoded": "NotChallengeOwner()"
+      }
+    ],
+    "accounting_reconciliation": {
+      "invariant_tokenBal_equals_totalUserPrincipal_plus_accruedFees": true,
+      "vault_actual_usdc_equals_accounting_tokenBal": true,
+      "principal_fully_returned_on_withdraw": true,
+      "only_nonrefundable_fee_retained": true,
+      "conclusion": "No funds unaccounted for. The contract flows the frontend wires up behave correctly onchain."
+    }
+  },
+
+  "browser_wallet_ui_run": {
+    "status": "NOT EXECUTED",
+    "reason": "No browser-wallet automation capability in this environment (no MetaMask/wallet extension, no injected provider under playwright-cli). See browser-wallet-e2e.md.",
+    "wallet_a": null,
+    "wallet_b": null,
+    "transactions": [],
+    "reconciliation": null,
+    "isolation_check": null
+  },
+
+  "safety": {
+    "private_key_stored": false,
+    "seed_phrase_stored": false,
+    "mainnet_transactions": false,
+    "meaningful_value_funds": false
+  }
+}

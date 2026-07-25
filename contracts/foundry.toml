@@ -1,0 +1,35 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib", "node_modules"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = false
+# via_ir enables the IR-based compilation pipeline. With optimizer=false this does NOT
+# enable the optimizer; it only allows the compiler to compile functions with deep local
+# variable stacks (our createChallenge event emission). No behavior change, no
+# unsafe-optimization risk; recommended by the solc "Stack too deep" error itself.
+via_ir = true
+remappings = [
+    "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=lib/forge-std/src/"
+]
+
+[fuzz]
+# Phase 5 security gate: minimum 1,000 runs per critical fuzz property.
+runs = 1000
+max_test_rejects = 65536
+
+[invariant]
+# Phase 5 security gate: bounded, practical settings.
+runs = 128
+depth = 32
+fail_on_revert = false
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true

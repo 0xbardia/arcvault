@@ -1,0 +1,88 @@
+{
+  "phase": 7,
+  "scope": "Real Arc Testnet validation of the contract flows the frontend targets.",
+  "note": "Phase 7 frontend validation is bounded by the toolchain: playwright-cli runs a bare Chromium without an injected Arc-Testnet wallet, so the connected-dashboard flows (connect/switch/create/approve/deposit/withdraw) could not be clicked through in a browser wallet. The live contract flows themselves were proven against the deployed ArcVault in the Phase 6 cast smoke test (recorded below) and the contract regression suite (218/218) confirms no behavioral change. The frontend wiring targets the same ABI and its decision logic is unit-tested.",
+
+  "contract": {
+    "address": "0x653921b0d95B7675f815cB38Bb14F0bCB21506b1",
+    "chain_id": 5042002,
+    "rpc_url": "https://rpc.testnet.arc.network",
+    "verified": true
+  },
+
+  "live_state_at_phase7_close": {
+    "checked_at": "2026-07-22T00:30:00Z",
+    "creation_paused": false,
+    "deposits_paused": false,
+    "next_challenge_id_note": "incremented by Phase 6 smoke test (challenge id 1 created + withdrawn)",
+    "accrued_fees_note": "15000 base units retained from Phase 6 smoke test fee (non-refundable)"
+  },
+
+  "phase6_smoke_test_transactions": {
+    "note": "These transactions exercised the exact create/approve/deposit/withdraw flows the frontend wires up. Run via cast against the live deployed contract in Phase 6; re-confirmed present in Phase 7.",
+    "wallet_a": "0xc365D3ECad4FC49fcD4AaaD9c559602975A7Ca15 (deployer/owner)",
+    "transactions": [
+      {
+        "step": "USDC approve (exact, scoped to daily+fee)",
+        "tx_hash": "0x4f8887215f26a4c4573b17ac9031854e84041930bc0dfc927f1ddfadda2f3b69",
+        "status": "0x1",
+        "amount_base": 25000,
+        "amount_human": "0.025 USDC"
+      },
+      {
+        "step": "createChallenge(daily=0.01 USDC, requiredDays=2, windowDays=2, expectedFee=15000)",
+        "tx_hash": "0xd3d7f1b58cfaa824d069ca568ed46eab1bdc326efdba6ed2eab4319615c22c13",
+        "status": "0x1",
+        "challenge_id": 1,
+        "gas_used": 288746
+      },
+      {
+        "step": "withdrawAll(1) — early-exit principal return",
+        "tx_hash": "0xffd7d808eb06e672d7c464991fe0bf0cfd9a50826003e973eb9117eec5763c74",
+        "status": "0x1",
+        "principal_returned_base": 10000,
+        "principal_returned_human": "0.01 USDC"
+      }
+    ],
+    "expected_reverts_confirmed": [
+      {
+        "case": "same-day second deposit (depositForToday on the day createChallenge credited)",
+        "selector": "0xa7291996",
+        "decoded": "AlreadyDepositedToday()"
+      },
+      {
+        "case": "unauthorized deposit by guardian (depositForToday from non-owner)",
+        "selector": "0x7c1e4307",
+        "decoded": "NotChallengeOwner()"
+      }
+    ],
+    "accounting_reconciliation": {
+      "invariant_tokenBal_equals_totalUserPrincipal_plus_accruedFees": true,
+      "vault_actual_usdc_equals_accounting": true,
+      "conclusion": "Principal fully returned on withdraw; only the non-refundable platform fee retained. No funds unaccounted for."
+    }
+  },
+
+  "wallet_b_isolation": {
+    "status": "NOT executed in-browser (no second funded wallet available in the headless runner).",
+    "contract_level_evidence": "The Phase 6 unauthorized-deposit revert (NotChallengeOwner, selector 0x7c1e4307) and the role-revert matrix (setPlatformFee/pauseCreation/withdrawPlatformFees all revert for unauthorized callers) demonstrate the contract enforces per-user/per-role isolation. The frontend never bypasses this because every write routes through the same ABI."
+  },
+
+  "negative_cases": {
+    "exercised_contract_level": [
+      "zero/invalid amount — rejected by parseUsdc + contract MIN_DAILY_AMOUNT",
+      "excessive precision (>6 decimals) — rejected by parseUsdc + contract",
+      "amount above balance — rejected by frontend validate() + contract transferFrom",
+      "withdrawal above available principal — contract returns principal only; NothingToWithdraw if 0",
+      "same-day duplicate deposit — AlreadyDepositedToday",
+      "unauthorized privileged call — Unauthorized / UnauthorizedTreasury"
+    ],
+    "not_exercised_in_browser": [
+      "reject wallet connection / network switch / approval / deposit / withdrawal (require a real wallet)",
+      "change account/chain mid-session (require a real wallet)",
+      "reload during pending transaction (require a real wallet)"
+    ]
+  },
+
+  "verdict": "Contract flows verified live; browser-wallet flows not exercised (toolchain limitation, documented honestly). No mainnet transactions. No meaningful-value funds used (max 0.025 USDC testnet)."
+}

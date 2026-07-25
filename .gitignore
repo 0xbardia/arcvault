@@ -1,0 +1,68 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+.env.production
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+keystore/
+keystores/
+secrets/
+deployments/private/
+
+# JavaScript
+node_modules/
+.next/
+.next-*/
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright-cli/
+browser-profiles/
+trace.zip
+*.webm
+*.har
+*.tsbuildinfo
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+# Vendored Foundry libraries are fetched (not committed) to avoid embedding a nested
+# git repository. forge-std is re-cloned at a pinned tag as a setup step; see
+# docs/development-setup.md. Committing it would create a gitlink that breaks
+# reproducibility for clones.
+contracts/lib/
+contracts/foundry.lock
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+.pm2/
+apps/web/ecosystem.config.cjs
+*.pid
+*.pidfile
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.old
+*.tmp
+*.map
+apple-design.md
+/evidence/phase-7/live-baseline-*.png
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

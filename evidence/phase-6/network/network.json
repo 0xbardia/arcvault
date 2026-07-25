@@ -1,0 +1,27 @@
+{
+  "network_name": "Arc Testnet",
+  "chain_id": 5042002,
+  "rpc_url": "https://rpc.testnet.arc.network",
+  "explorer_url": "https://testnet.arcscan.app",
+  "explorer_type": "blockscout",
+  "verification_method": "forge verify-contract --verifier blockscout --verifier-url https://testnet.arcscan.app/api/",
+  "native_gas_token": "USDC",
+  "native_gas_decimals": 18,
+  "erc20_gas_decimals": 6,
+  "evm_hardfork": "Osaka",
+  "finality": "sub-second deterministic",
+  "usdc_address": "0x3600000000000000000000000000000000000000",
+  "usdc_decimals": 6,
+  "usdc_name": "USDC",
+  "usdc_symbol": "USDC",
+  "usdc_verified_sources": [
+    "https://docs.arc.io/arc/references/contract-addresses.md",
+    "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+  ],
+  "faucet_url": "https://faucet.circle.com",
+  "rpc_verified_at": "2026-07-21T19:50:00Z",
+  "chain_id_verified_via": "cast chain-id --rpc-url https://rpc.testnet.arc.network",
+  "usdc_verified_via": "cast call (name, symbol, decimals, totalSupply) + bytecode exists",
+  "block_number_at_verification": 52969351,
+  "sources_fetched_live": true
+}

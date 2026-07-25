@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible ArcVault problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never include private keys, seed phrases, wallet backups, API tokens, private RPC credentials, or private server details.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Affected route
+      placeholder: /dashboard
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+  - type: input
+    id: wallet
+    attributes:
+      label: Wallet provider and version
+  - type: input
+    id: network
+    attributes:
+      label: Network
+      placeholder: Arc Testnet
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Console error, screenshot, or video
+      description: Redact personal and private information.
+  - type: input
+    id: tx_hash
+    attributes:
+      label: Public Testnet transaction hash
+      description: Optional; include only a public hash with no private metadata.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I have not included a private key, seed phrase, wallet backup, API token, private RPC credential, or private server detail.
+          required: true

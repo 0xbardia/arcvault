@@ -1,0 +1,418 @@
+No files changed, compilation skipped
+
+Ran 15 tests for test/unit/ArcVaultPause.t.sol:ArcVaultPauseTest
+[PASS] testCreationPauseBlocksOnlyCreation() (gas: 504147)
+[PASS] testDepositPauseBlocksOnlyDeposit() (gas: 499792)
+[PASS] testGuardianCanPauseCreation() (gas: 47116)
+[PASS] testGuardianCanPauseDeposits() (gas: 46173)
+[PASS] testOwnerCanPauseCreation() (gas: 44613)
+[PASS] testOwnerCanPauseDeposits() (gas: 43780)
+[PASS] testOwnerCanUnpause() (gas: 40752)
+[PASS] testPauseEventsEmitted() (gas: 58918)
+[PASS] testRevertGuardianCannotUnpause() (gas: 48818)
+[PASS] testRevertIdempotentPauseCreation() (gas: 46605)
+[PASS] testRevertIdempotentPauseDeposits() (gas: 45332)
+[PASS] testRevertUnauthorizedCreationPause() (gas: 19918)
+[PASS] testRevertUnauthorizedDepositPause() (gas: 19280)
+[PASS] testRevertUnpauseWhenNotPaused() (gas: 20120)
+[PASS] testViewsRemainCallableWhilePaused() (gas: 401907)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 33.98ms (12.08ms CPU time)
+
+Ran 23 tests for test/unit/ArcVaultAccessControl.t.sol:ArcVaultAccessControlTest
+[PASS] testGuardianCanPause() (gas: 56865)
+[PASS] testGuardianCannotRecover() (gas: 24056)
+[PASS] testGuardianCannotSetFee() (gas: 17643)
+[PASS] testGuardianCannotUnpause() (gas: 49364)
+[PASS] testGuardianCannotWithdrawFees() (gas: 345916)
+[PASS] testGuardianCannotWithdrawPrincipal() (gas: 344586)
+[PASS] testOwnerCanSetFee() (gas: 22296)
+[PASS] testOwnerCannotWithdrawFees() (gas: 345344)
+[PASS] testOwnerCannotWithdrawUserPrincipal() (gas: 344454)
+[PASS] testRevertConstructorFeeAboveCap() (gas: 86743)
+[PASS] testRevertConstructorIdenticalRoles() (gas: 76690)
+[PASS] testRevertConstructorZeroGuardian() (gas: 76392)
+[PASS] testRevertConstructorZeroOwner() (gas: 76212)
+[PASS] testRevertConstructorZeroToken() (gas: 75142)
+[PASS] testRevertConstructorZeroTreasury() (gas: 76440)
+[PASS] testRevertNonOwnerCannotBeginOwnershipTransfer() (gas: 18421)
+[PASS] testRevertZeroOwnershipNominee() (gas: 18781)
+[PASS] testTreasuryCanWithdrawFees() (gas: 361309)
+[PASS] testTreasuryCannotPause() (gas: 20270)
+[PASS] testTreasuryCannotSetFee() (gas: 17467)
+[PASS] testTreasuryCannotWithdrawPrincipal() (gas: 344124)
+[PASS] testTwoStepGuardianTransfer() (gas: 52445)
+[PASS] testTwoStepOwnershipTransfer() (gas: 77576)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 35.70ms (12.95ms CPU time)
+
+Ran 13 tests for test/unit/ArcVaultAccounting.t.sol:ArcVaultAccountingTest
+[PASS] testDirectTransferDoesNotCreatePrincipal() (gas: 373006)
+[PASS] testDirectTransferDoesNotIncrementCompletedDays() (gas: 366614)
+[PASS] testForcedNativeRecoveryToTreasury() (gas: 161651)
+[PASS] testPrincipalLiabilityEqualsSumOfChallenges() (gas: 576960)
+[PASS] testReceiveReverts() (gas: 19655)
+[PASS] testRevertNativeTokenSend() (gas: 17311)
+[PASS] testRevertRecoverForcedNativeZero() (gas: 23906)
+[PASS] testRevertRecoverUnsupportedTokenInsufficientBalance() (gas: 810250)
+[PASS] testRevertRecoverUnsupportedTokenZeroAmount() (gas: 804803)
+[PASS] testSurplusRecoveryBound() (gas: 425206)
+[PASS] testSurplusRecoveryCannotTouchLiabilities() (gas: 569592)
+[PASS] testTokenBalanceMatchesPrincipalPlusFees() (gas: 559163)
+[PASS] testTreasuryWithdrawalDoesNotCreateInsolvency() (gas: 368806)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 19.22ms (15.00ms CPU time)
+
+Ran 7 tests for test/unit/ArcVaultReentrancy.t.sol:ArcVaultReentrancyTest
+[PASS] testFeeOnTransferTokenOnWithdrawAsymmetry() (gas: 5519876)
+[PASS] testFeeOnTransferTokenRejectedOnCreate() (gas: 5519062)
+[PASS] testReentrancyDepositCannotCreateChallenge() (gas: 595505)
+[PASS] testReentrancyWithdrawalCannotDoubleWithdraw() (gas: 476699)
+[PASS] testReentrancyWithdrawalCannotStealFees() (gas: 476755)
+[PASS] testRevertingTokenOnCreateLeavesNoState() (gas: 5468056)
+[PASS] testRevertingTokenOnWithdrawLeavesNoState() (gas: 5452191)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 28.33ms (20.69ms CPU time)
+
+Ran 19 tests for test/unit/ArcVaultRoleAbuse.t.sol:ArcVaultRoleAbuseTest
+[PASS] testGuardianTransferDoesNotBrickWithdrawal() (gas: 382463)
+[PASS] testGuardianTransferEventsEmitted() (gas: 50807)
+[PASS] testOwnerCannotDrainPrincipalViaSurplus() (gas: 569064)
+[PASS] testOwnerCannotRedirectSurplusToSelf() (gas: 404057)
+[PASS] testOwnerCannotWithdrawFeesAsTreasury() (gas: 345872)
+[PASS] testOwnerRenunciationDoesNotBrickWithdrawal() (gas: 383192)
+[PASS] testOwnershipTransferEventsEmitted() (gas: 48150)
+[PASS] testRevertNonOwnerCannotRecoverSurplus() (gas: 24255)
+[PASS] testRevertNonOwnerCannotSetFee() (gas: 17599)
+[PASS] testRevertNonOwnerCannotUnpause() (gas: 48928)
+[PASS] testRevertRandomUserCannotAcceptGuardian() (gas: 55951)
+[PASS] testRevertRandomUserCannotAcceptOwnership() (gas: 54346)
+[PASS] testRevertRandomUserCannotAcceptTreasury() (gas: 56149)
+[PASS] testRevertTreasuryExceedsAccruedFees() (gas: 346460)
+[PASS] testRevertTreasuryZeroWithdrawal() (gas: 345671)
+[PASS] testRevertZeroGuardianNominee() (gas: 18209)
+[PASS] testRevertZeroTreasuryNominee() (gas: 17835)
+[PASS] testTreasuryTransferDoesNotBrickFees() (gas: 405280)
+[PASS] testTreasuryTransferEventsEmitted() (gas: 50824)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 21.07ms (19.45ms CPU time)
+
+Ran 21 tests for test/unit/ArcVaultCreation.t.sol:ArcVaultCreationTest
+[PASS] testCreateEmitsChallengeCreated() (gas: 339643)
+[PASS] testCreateFirstDepositAtomic_PrincipalAndFeeRecordedSeparately() (gas: 366399)
+[PASS] testCreateSucceedsAndRecordsAllFields() (gas: 370596)
+[PASS] testMaxBoundaryDailyAmountSucceeds() (gas: 333101)
+[PASS] testMinBoundaryDailyAmountSucceeds() (gas: 333409)
+[PASS] testRevertAboveMaxDailyAmount() (gas: 118521)
+[PASS] testRevertBelowMinDailyAmount() (gas: 115311)
+[PASS] testRevertCreationWhileCreationPaused() (gas: 145108)
+[PASS] testRevertCreationWhileDepositsPaused() (gas: 145243)
+[PASS] testRevertFeeMismatch_SlippageGuard() (gas: 118995)
+[PASS] testRevertInsufficientAllowance() (gas: 310870)
+[PASS] testRevertInsufficientBalance() (gas: 342709)
+[PASS] testRevertRequiredDaysAbove365() (gas: 116371)
+[PASS] testRevertRequiredDaysOne() (gas: 115639)
+[PASS] testRevertRequiredDaysZero() (gas: 115815)
+[PASS] testRevertSecondActiveChallenge() (gas: 400289)
+[PASS] testRevertTransferFailureLeavesNoState() (gas: 375397)
+[PASS] testRevertWindowAbove730() (gas: 116842)
+[PASS] testRevertWindowBelowRequiredDays() (gas: 116872)
+[PASS] testRevertZeroDailyAmount() (gas: 115028)
+[PASS] testWindowBoundaryEqualRequiredAndMaxSucceed() (gas: 330908)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 24.52ms (19.82ms CPU time)
+
+Ran 18 tests for test/unit/ArcVaultStateMachine.t.sol:ArcVaultStateMachineTest
+[PASS] testActiveToClosedEarlyExit() (gas: 357837)
+[PASS] testActiveToClosedExpired() (gas: 360437)
+[PASS] testActiveToCompletedToClosed() (gas: 440136)
+[PASS] testCompletionAtExactBoundary() (gas: 464483)
+[PASS] testDirectTransferDoesNotAffectOtherUser() (gas: 388523)
+[PASS] testExpiryIsDerivedNotStored() (gas: 377312)
+[PASS] testMinDailyAmountIsAboveZero() (gas: 11673)
+[PASS] testMultipleUsersAccountingIsolated() (gas: 665809)
+[PASS] testRepeatedTerminalWithdrawalsAllRevert() (gas: 363909)
+[PASS] testRevertCrossUserWithdrawal() (gas: 405255)
+[PASS] testRevertDepositOnClosed() (gas: 391129)
+[PASS] testRevertDepositOnCompleted() (gas: 460621)
+[PASS] testRevertDepositOnUnknownChallenge() (gas: 110719)
+[PASS] testRevertNonOwnerDepositCrossUser() (gas: 406597)
+[PASS] testRevertWithdrawOnCompletedTwice() (gas: 428985)
+[PASS] testRevertZeroDailyAmount() (gas: 115072)
+[PASS] testSameBlockCreateDepositReverts() (gas: 399889)
+[PASS] testSameBlockCreateWithdrawAllowed() (gas: 351129)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 40.59ms (27.54ms CPU time)
+
+Ran 18 tests for test/unit/ArcVaultDeposit.t.sol:ArcVaultDepositTest
+[PASS] testBestStreakPreservedAcrossReset() (gas: 542680)
+[PASS] testDepositEmitsDailyDepositMade() (gas: 395303)
+[PASS] testDirectTokenTransferDoesNotCreatePrincipal() (gas: 386388)
+[PASS] testFinalDepositCompletesChallenge() (gas: 477203)
+[PASS] testMissedDayResetsCurrentStreak() (gas: 468282)
+[PASS] testMultipleMissedDaysRequireSeparateDeposits() (gas: 476624)
+[PASS] testNextDayExactDepositSucceeds() (gas: 413213)
+[PASS] testNoCatchUpPayment_LargerAmountNotAccepted() (gas: 401203)
+[PASS] testNoDepositEventEmittedOnRevert() (gas: 343538)
+[PASS] testRevertDepositAfterCompletion() (gas: 516949)
+[PASS] testRevertDepositAfterExit() (gas: 390975)
+[PASS] testRevertDepositAfterExpiry() (gas: 402503)
+[PASS] testRevertDepositOnUnknownChallenge() (gas: 20209)
+[PASS] testRevertDepositWhilePaused() (gas: 433249)
+[PASS] testRevertNonOwnerDeposit() (gas: 406619)
+[PASS] testRevertedDepositChangesNoAccounting() (gas: 377476)
+[PASS] testSameDayDuplicateReverts() (gas: 399757)
+[PASS] testTxConfirmedAfterUtcBoundaryCountsForNewDay() (gas: 454000)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 48.49ms (43.94ms CPU time)
+
+Ran 10 tests for test/unit/ArcVaultTimeBoundaries.t.sol:ArcVaultTimeBoundariesTest
+[PASS] testBlockTimestampDeterminesAcceptedDay() (gas: 399263)
+[PASS] testDeadlineExactBoundary_RevertsDeposit() (gas: 401997)
+[PASS] testDepositAtDayNEnd_JustBeforeMidnight_SameDay() (gas: 402801)
+[PASS] testDepositAtDayNPlus1Start_Accepted() (gas: 403183)
+[PASS] testDerivedExpiryDoesNotBlockWithdrawalNorReactivation() (gas: 376911)
+[PASS] testExpiryNeverRemovesWithdrawalRights() (gas: 352946)
+[PASS] testNextUtcDayAccepted() (gas: 399970)
+[PASS] testOneSecondAfterDeadline_ExpiredWithdrawal() (gas: 358445)
+[PASS] testOneSecondBeforeDeadline_Accepted() (gas: 405456)
+[PASS] testSameUtcDayRejected() (gas: 399691)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 15.52ms (10.76ms CPU time)
+
+Ran 8 tests for test/unit/ArcVaultEvents.t.sol:ArcVaultEventsTest
+[PASS] testChallengeCreatedCarriesFirstDepositAndFee() (gas: 339753)
+[PASS] testCompletionEmitsAdditionalCompletedEvent() (gas: 466030)
+[PASS] testExactlyOneDepositEventPerDeposit() (gas: 395127)
+[PASS] testFeesWithdrawnEvent() (gas: 365142)
+[PASS] testRecoveryEventSurplusUSDC() (gas: 111403)
+[PASS] testRecoveryEventsUnsupportedToken() (gas: 882746)
+[PASS] testRevertRecoverSupportedTokenViaUnsupportedPath() (gas: 81367)
+[PASS] testWithdrawalEmitsClosedAndWithdrawn() (gas: 353159)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 39.77ms (31.11ms CPU time)
+
+Ran 11 tests for test/unit/ArcVaultViews.t.sol:ArcVaultViewsTest
+[PASS] testActiveChallengeLookup() (gas: 358340)
+[PASS] testContractAccountingSolvency() (gas: 565892)
+[PASS] testCurrentDayMatchesTimestampFloor() (gas: 26787)
+[PASS] testEffectiveCurrentStreakZeroAfterMiss() (gas: 358725)
+[PASS] testEffectiveStatusLifecycle() (gas: 520467)
+[PASS] testEffectiveStatusUnknownChallenge() (gas: 14257)
+[PASS] testImmutableLimits() (gas: 32662)
+[PASS] testPaginationCappedAtMaxPageSize() (gas: 1209490)
+[PASS] testPaginationCursorBeyondEnd() (gas: 340151)
+[PASS] testPaginationFullAndPartial() (gas: 795041)
+[PASS] testSupportedTokenImmutable() (gas: 13931)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 34.19ms (33.08ms CPU time)
+
+Ran 16 tests for test/unit/ArcVaultFees.t.sol:ArcVaultFeesTest
+[PASS] testCreationFeeCollectedSeparately() (gas: 344356)
+[PASS] testFeeAtCapBoundarySucceeds() (gas: 29412)
+[PASS] testFeeChangeDoesNotAlterExistingChallenge() (gas: 368184)
+[PASS] testFeeUpdateEmitsOldAndNew() (gas: 28352)
+[PASS] testFeeUpdateWithinCapSucceeds() (gas: 31834)
+[PASS] testRevertExcessiveTreasuryWithdrawal() (gas: 346218)
+[PASS] testRevertFeeAboveCap() (gas: 20156)
+[PASS] testRevertUnauthorizedFeeUpdate() (gas: 36735)
+[PASS] testRevertUnauthorizedTreasuryWithdrawal() (gas: 358514)
+[PASS] testRevertZeroTreasuryAddressRejected() (gas: 17769)
+[PASS] testRevertZeroTreasuryWithdrawal() (gas: 345997)
+[PASS] testTreasuryWithdrawalCannotTouchPrincipal() (gas: 369998)
+[PASS] testTreasuryWithdrawalPreservesSolvency() (gas: 369143)
+[PASS] testTreasuryWithdrawsAccruedFeesOnly() (gas: 381629)
+[PASS] testTwoStepTreasuryTransfer() (gas: 403324)
+[PASS] testZeroFeeModeWorks() (gas: 4490258)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 38.12ms (20.36ms CPU time)
+
+Ran 21 tests for test/unit/ArcVaultWithdrawal.t.sol:ArcVaultWithdrawalTest
+[PASS] testAccruedFeesRemainAfterWithdrawal() (gas: 351150)
+[PASS] testChallengeCannotReturnToActive() (gas: 405822)
+[PASS] testEarlyWithdrawalClearsActiveMapping() (gas: 563537)
+[PASS] testEarlyWithdrawalNoProtocolFee() (gas: 347160)
+[PASS] testEarlyWithdrawalReturnsFullPrincipal() (gas: 446508)
+[PASS] testHistoricalRecordRemainsAfterWithdrawal() (gas: 361653)
+[PASS] testPrincipalLiabilityDecreasesExactly() (gas: 422643)
+[PASS] testRevertDoubleWithdrawal() (gas: 354043)
+[PASS] testRevertGuardianCannotWithdrawUserPrincipal() (gas: 344542)
+[PASS] testRevertNonOwnerWithdrawal() (gas: 344278)
+[PASS] testRevertOwnerCannotWithdrawUserPrincipal() (gas: 344344)
+[PASS] testRevertTreasuryCannotWithdrawUserPrincipal() (gas: 344102)
+[PASS] testRevertZeroPrincipalWithdrawal() (gas: 20891)
+[PASS] testWithdrawalAfterCompletionReturnsFull() (gas: 514988)
+[PASS] testWithdrawalAfterExpiryReturnsFull() (gas: 366045)
+[PASS] testWithdrawalDuringCreationPause() (gas: 380643)
+[PASS] testWithdrawalDuringDepositPause() (gas: 379831)
+[PASS] testWithdrawalDuringFullEmergency() (gas: 387099)
+[PASS] testWithdrawalEmitsClosedAndWithdrawnEvents() (gas: 353093)
+[PASS] testWithdrawalRecipientIsFixedOwner() (gas: 373498)
+[PASS] testWithdrawalUnknownChallengeReverts() (gas: 20846)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 40.46ms (39.29ms CPU time)
+
+Ran 1 test for test/ToolchainCheck.t.sol:ToolchainCheckTest
+[PASS] testOpenZeppelinDependencyResolves() (gas: 120525)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 112.97µs (41.22µs CPU time)
+
+Ran 11 tests for test/unit/ArcVaultFuzz.t.sol:ArcVaultFuzzTest
+[PASS] testFuzz_DailyAmountBoundaries(uint256) (runs: 1000, μ: 294975, ~: 358779)
+[PASS] testFuzz_DeadlineExclusiveBoundary(uint32) (runs: 1000, μ: 415893, ~: 415893)
+[PASS] testFuzz_DoubleWithdrawalAlwaysReverts(uint256,uint32) (runs: 1000, μ: 373079, ~: 373922)
+[PASS] testFuzz_FeeWithinCap(uint256) (runs: 1000, μ: 24347, ~: 20308)
+[PASS] testFuzz_MaxValuesNoOverflow() (gas: 352246)
+[PASS] testFuzz_RequiredDaysBoundaries(uint32) (runs: 1000, μ: 341355, ~: 357781)
+[PASS] testFuzz_SolvencyAfterDeposits(uint256,uint8) (runs: 1000, μ: 436876, ~: 408975)
+[PASS] testFuzz_UnauthorizedFeeSetter(address) (runs: 1000, μ: 19148, ~: 19148)
+[PASS] testFuzz_UnauthorizedFeeWithdrawer(address) (runs: 1000, μ: 347373, ~: 347373)
+[PASS] testFuzz_WindowBoundaries(uint32,uint32) (runs: 1000, μ: 155406, ~: 125006)
+[PASS] testFuzz_WithdrawReturnsExactDepositedPrincipal(uint256,uint8) (runs: 1000, μ: 493147, ~: 458492)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 16.40s (16.40s CPU time)
+
+Ran 6 tests for test/unit/ArcVaultInvariants.t.sol:ArcVaultInvariantsTest
+[PASS] invariant_BalanceCoversAllPrincipal() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+[PASS] invariant_ContractAlwaysSolvent() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+[PASS] invariant_FeesIsolatedFromPrincipal() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+[PASS] invariant_NoClosedChallengeReferencedAsActive() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+[PASS] invariant_TotalPrincipalMatchesModel() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+[PASS] invariant_TreasuryBalanceMatchesWithdrawnFees() (runs: 128, calls: 4096, reverts: 0)
+
+╭----------+------------------------+-------+---------+----------╮
+| Contract | Selector               | Calls | Reverts | Discards |
++================================================================+
+| Handler  | createChallengeAsAlice | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | createChallengeAsBob   | 579   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsAlice         | 583   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | depositAsBob           | 561   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsAlice        | 634   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawAsBob          | 576   | 0       | 0        |
+|----------+------------------------+-------+---------+----------|
+| Handler  | withdrawFeesAsTreasury | 602   | 0       | 0        |
+╰----------+------------------------+-------+---------+----------╯
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 24.82s (30.95s CPU time)
+
+╭----------------------------+--------+--------+---------╮
+| Test Suite                 | Passed | Failed | Skipped |
++========================================================+
+| ToolchainCheckTest         | 1      | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultAccessControlTest  | 23     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultAccountingTest     | 13     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultCreationTest       | 21     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultDepositTest        | 18     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultEventsTest         | 8      | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultFeesTest           | 16     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultFuzzTest           | 11     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultInvariantsTest     | 6      | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultPauseTest          | 15     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultReentrancyTest     | 7      | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultRoleAbuseTest      | 19     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultStateMachineTest   | 18     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultTimeBoundariesTest | 10     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultViewsTest          | 11     | 0      | 0       |
+|----------------------------+--------+--------+---------|
+| ArcVaultWithdrawalTest     | 21     | 0      | 0       |
+╰----------------------------+--------+--------+---------╯
+

@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+  - contracts
+
+onlyBuiltDependencies:
+  - "@foundry-rs/anvil"
+  - "@foundry-rs/forge"

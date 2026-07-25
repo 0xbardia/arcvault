@@ -1,0 +1,8 @@
+{
+  "name": "@arcvault/solidity",
+  "version": "0.0.0",
+  "private": true,
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.6.1"
+  }
+}

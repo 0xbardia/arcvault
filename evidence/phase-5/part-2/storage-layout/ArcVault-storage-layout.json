@@ -1,0 +1,309 @@
+{
+  "storage": [
+    {
+      "astId": 932,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "owner",
+      "offset": 0,
+      "slot": "0",
+      "type": "t_address"
+    },
+    {
+      "astId": 934,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "pendingOwner",
+      "offset": 0,
+      "slot": "1",
+      "type": "t_address"
+    },
+    {
+      "astId": 936,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "guardian",
+      "offset": 0,
+      "slot": "2",
+      "type": "t_address"
+    },
+    {
+      "astId": 938,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "pendingGuardian",
+      "offset": 0,
+      "slot": "3",
+      "type": "t_address"
+    },
+    {
+      "astId": 940,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "treasury",
+      "offset": 0,
+      "slot": "4",
+      "type": "t_address"
+    },
+    {
+      "astId": 942,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "pendingTreasury",
+      "offset": 0,
+      "slot": "5",
+      "type": "t_address"
+    },
+    {
+      "astId": 945,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "platformFee",
+      "offset": 0,
+      "slot": "6",
+      "type": "t_uint256"
+    },
+    {
+      "astId": 948,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "totalUserPrincipal",
+      "offset": 0,
+      "slot": "7",
+      "type": "t_uint256"
+    },
+    {
+      "astId": 951,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "accruedFees",
+      "offset": 0,
+      "slot": "8",
+      "type": "t_uint256"
+    },
+    {
+      "astId": 953,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "creationPaused",
+      "offset": 0,
+      "slot": "9",
+      "type": "t_bool"
+    },
+    {
+      "astId": 955,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "depositsPaused",
+      "offset": 1,
+      "slot": "9",
+      "type": "t_bool"
+    },
+    {
+      "astId": 958,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "nextChallengeId",
+      "offset": 0,
+      "slot": "10",
+      "type": "t_uint256"
+    },
+    {
+      "astId": 963,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "challenges",
+      "offset": 0,
+      "slot": "11",
+      "type": "t_mapping(t_uint256,t_struct(Challenge)3015_storage)"
+    },
+    {
+      "astId": 968,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "activeChallengeOf",
+      "offset": 0,
+      "slot": "12",
+      "type": "t_mapping(t_address,t_uint256)"
+    },
+    {
+      "astId": 974,
+      "contract": "src/ArcVault.sol:ArcVault",
+      "label": "userChallengeIds",
+      "offset": 0,
+      "slot": "13",
+      "type": "t_mapping(t_address,t_array(t_uint256)dyn_storage)"
+    }
+  ],
+  "types": {
+    "t_address": {
+      "encoding": "inplace",
+      "label": "address",
+      "numberOfBytes": "20"
+    },
+    "t_array(t_uint256)dyn_storage": {
+      "encoding": "dynamic_array",
+      "label": "uint256[]",
+      "numberOfBytes": "32",
+      "base": "t_uint256"
+    },
+    "t_bool": {
+      "encoding": "inplace",
+      "label": "bool",
+      "numberOfBytes": "1"
+    },
+    "t_enum(ChallengeStatus)2967": {
+      "encoding": "inplace",
+      "label": "enum ArcVaultTypes.ChallengeStatus",
+      "numberOfBytes": "1"
+    },
+    "t_enum(ClosureReason)2973": {
+      "encoding": "inplace",
+      "label": "enum ArcVaultTypes.ClosureReason",
+      "numberOfBytes": "1"
+    },
+    "t_mapping(t_address,t_array(t_uint256)dyn_storage)": {
+      "encoding": "mapping",
+      "key": "t_address",
+      "label": "mapping(address => uint256[])",
+      "numberOfBytes": "32",
+      "value": "t_array(t_uint256)dyn_storage"
+    },
+    "t_mapping(t_address,t_uint256)": {
+      "encoding": "mapping",
+      "key": "t_address",
+      "label": "mapping(address => uint256)",
+      "numberOfBytes": "32",
+      "value": "t_uint256"
+    },
+    "t_mapping(t_uint256,t_struct(Challenge)3015_storage)": {
+      "encoding": "mapping",
+      "key": "t_uint256",
+      "label": "mapping(uint256 => struct ArcVaultTypes.Challenge)",
+      "numberOfBytes": "32",
+      "value": "t_struct(Challenge)3015_storage"
+    },
+    "t_struct(Challenge)3015_storage": {
+      "encoding": "inplace",
+      "label": "struct ArcVaultTypes.Challenge",
+      "numberOfBytes": "128",
+      "members": [
+        {
+          "astId": 2988,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "owner",
+          "offset": 0,
+          "slot": "0",
+          "type": "t_address"
+        },
+        {
+          "astId": 2990,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "dailyAmount",
+          "offset": 20,
+          "slot": "0",
+          "type": "t_uint96"
+        },
+        {
+          "astId": 2992,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "principal",
+          "offset": 0,
+          "slot": "1",
+          "type": "t_uint128"
+        },
+        {
+          "astId": 2994,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "startDay",
+          "offset": 16,
+          "slot": "1",
+          "type": "t_uint64"
+        },
+        {
+          "astId": 2996,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "lastDepositDay",
+          "offset": 24,
+          "slot": "1",
+          "type": "t_uint64"
+        },
+        {
+          "astId": 2998,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "requiredDays",
+          "offset": 0,
+          "slot": "2",
+          "type": "t_uint32"
+        },
+        {
+          "astId": 3000,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "completedDays",
+          "offset": 4,
+          "slot": "2",
+          "type": "t_uint32"
+        },
+        {
+          "astId": 3002,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "currentStreak",
+          "offset": 8,
+          "slot": "2",
+          "type": "t_uint32"
+        },
+        {
+          "astId": 3004,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "bestStreak",
+          "offset": 12,
+          "slot": "2",
+          "type": "t_uint32"
+        },
+        {
+          "astId": 3006,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "createdAt",
+          "offset": 16,
+          "slot": "2",
+          "type": "t_uint64"
+        },
+        {
+          "astId": 3008,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "deadline",
+          "offset": 24,
+          "slot": "2",
+          "type": "t_uint64"
+        },
+        {
+          "astId": 3011,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "status",
+          "offset": 0,
+          "slot": "3",
+          "type": "t_enum(ChallengeStatus)2967"
+        },
+        {
+          "astId": 3014,
+          "contract": "src/ArcVault.sol:ArcVault",
+          "label": "closureReason",
+          "offset": 1,
+          "slot": "3",
+          "type": "t_enum(ClosureReason)2973"
+        }
+      ]
+    },
+    "t_uint128": {
+      "encoding": "inplace",
+      "label": "uint128",
+      "numberOfBytes": "16"
+    },
+    "t_uint256": {
+      "encoding": "inplace",
+      "label": "uint256",
+      "numberOfBytes": "32"
+    },
+    "t_uint32": {
+      "encoding": "inplace",
+      "label": "uint32",
+      "numberOfBytes": "4"
+    },
+    "t_uint64": {
+      "encoding": "inplace",
+      "label": "uint64",
+      "numberOfBytes": "8"
+    },
+    "t_uint96": {
+      "encoding": "inplace",
+      "label": "uint96",
+      "numberOfBytes": "12"
+    }
+  }
+}

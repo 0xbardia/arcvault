@@ -1,0 +1,74 @@
+{
+  "contract_name": "ArcVault",
+  "contract_address": "0x653921b0d95B7675f815cB38Bb14F0bCB21506b1",
+  "chain_id": 5042002,
+  "generated_at": "2026-07-21T21:11:35Z",
+  "compiler": {
+    "solc_version": "0.8.28",
+    "solc_long_version": "v0.8.28+commit.7893614a",
+    "evm_version": "cancun",
+    "optimizer_enabled": false,
+    "via_ir_enabled": true,
+    "config_source": "contracts/foundry.toml"
+  },
+  "artifacts": {
+    "ArcVault.sol": {
+      "path": "contracts/out/ArcVault.sol/ArcVault.json",
+      "file_sha256": "f2afc89661883c275372880bdd7c73456040a278cec09c6b444a331b8dc17cca",
+      "runtime_bytecode_sha256": "15e96b7c972d3a573ad067e6f4bbe60de460f3dac011dfbb96155b47ed08710f",
+      "runtime_bytecode_bytes": 20079,
+      "creation_bytecode_sha256": "f0ab7c8c88aca7f21c03bb0d5889fe5bbe7f5e4732deb89b93cd2f08a47fb5a3",
+      "creation_bytecode_bytes": 21502,
+      "abi_sha256": "8da095018b2d9b56804b907119ee1dea7c05d1795df952b3b8296eeaa30cbc10"
+    },
+    "IArcVault.sol": {
+      "path": "contracts/out/IArcVault.sol/IArcVault.json",
+      "file_sha256": "cd0a080dcb1db0b65ded8b8fd3896e6b6997e561ada522dac992c393b3e3d148",
+      "abi_sha256": "7f5565477f110ce8181a854564639ebf33a0633e5c018e075761de3fa08089fc"
+    },
+    "ArcVaultTypes.sol": {
+      "path": "contracts/out/ArcVaultTypes.sol/ArcVaultTypes.json",
+      "file_sha256": "fc5b8b13ae5d8e0bd07b022e404b2d00508db4fd325987764b1bb99818c1c7ea",
+      "abi_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ArcVaultErrors.sol": {
+      "path": "contracts/out/ArcVaultErrors.sol/ArcVaultErrors.json",
+      "file_sha256": "32eeeed5b56e400189f89949b60c6e69118c3db7e8c0275dfd766f1639ff4574",
+      "abi_sha256": "52bfbbe7794f66d218a3814b5df25be12ce7a62f2608aa7bb4862a2f06012294"
+    },
+    "DeployArcVault.s.sol": {
+      "path": "contracts/out/DeployArcVault.s.sol/DeployArcVault.json",
+      "file_sha256": "f5bfa93b1315f6d3c3899bd6343067e7ce49150e93ed2ec50ea71a5e002f79d2",
+      "abi_sha256": "61f29b54a1a8f988addd2125bb1283e36eff4a77e7e75805624d64694990661e"
+    }
+  },
+  "onchain_bytecode": {
+    "runtime_bytecode_sha256": "dc3ca4ff6bf4a04c054162439417d36e2e01eef0115441399d1bdf26ddf48617",
+    "runtime_bytecode_bytes": 20079,
+    "runtime_bytecode_meta_stripped_sha256": "9f7e2b07232baa7191770d3177b29c132dc59b1097545b913a07fb5451316410",
+    "cbor_metadata_last_52_bytes_sha256": "4859d2d74a87a14dbb5679398274e6d86042df6859bb03bd21cb3c48891af01a",
+    "cbor_metadata_identical_to_local": true
+  },
+  "bytecode_reconciliation": {
+    "full_runtime_string_match": false,
+    "reason": "Local 'deployedBytecode.object' contains ZERO placeholders for immutable constructor args (USDC address 0x3600...00). On-chain code has the real immutable values baked in at construction. This is standard Foundry behavior — the JSON artifact stores the arg-free runtime template.",
+    "immutable_prefix_match": false,
+    "full_diff_characterization": "Exactly 24 differing hex chars across 12 single-byte regions. Every differing on-chain byte is the leading '36' of the embedded official USDC address (0x3600...00), appearing at the 12 immutable read sites in the code. Every differing local byte is '00' (the placeholder). ZERO opcode/logic divergence.",
+    "all_diffs_explained_by_constructor_immutables": true,
+    "creation_bytecode_match_broadcast_vs_local": true,
+    "creation_bytecode_match_note": "The exact creation input forge broadcast (run-latest.json transaction.input) equals the local creation bytecode (21,502 bytes) concatenated with the 160-byte constructor args. This proves forge deployed the exact committed source.",
+    "blockscout_verification": "Pass - Verified (full, not partial) — independently confirms on-chain bytecode matches recompiled committed sources + metadata"
+  },
+  "phase5_baseline": {
+    "runtime_bytecode_sha256": "52e215fbed8d51be5b4b8d091f339f97c41c7e959fabe0ea4ce954b9582dcaaf",
+    "matches_phase5_baseline": false,
+    "note": "The Phase 5 baseline hash was computed against the arg-free template (zeros for immutables). The on-chain hash differs because it has real immutable values baked in. This is expected and does NOT indicate source drift — the source SHA-256 hashes (ArcVault.sol etc.) match Phase 5 exactly, and Blockscout full verification confirms the compiled output."
+  },
+  "source_integrity": {
+    "ArcVault_sol_sha256": "8d6dbc0c53f9b51502b1f238daa141a7cddc94eb646f1e2332c30a5562d16ddc",
+    "IArcVault_sol_sha256": "43efe14a03d8b173d16c4de36d6545352423d0acac97fde8d59c6dbd64e288c8",
+    "ArcVaultTypes_sol_sha256": "19bdfca07d9a4c2055004acb364300baff83585436d94fd06bdc5358c820d55",
+    "ArcVaultErrors_sol_sha256": "25f73a539122d911e2bf0f3a7798e0bada299745f098e5e0be66a645dd40edea",
+    "all_match_phase5_baseline": true
+  }
+}

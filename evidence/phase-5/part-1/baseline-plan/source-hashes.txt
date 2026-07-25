@@ -1,0 +1,34 @@
+# ArcVault production source hashes (candidate baseline — captured during Part 1)
+
+Captured: 2026-07-21 (session-local). These are the SHA-256 hashes of the production
+Solidity source and supporting ABI/config at the Part 1 candidate baseline. Part 2 must
+re-verify these before testing and after any approved fix.
+
+## Production Solidity source
+
+```
+8d6dbc0c53f9b51502b1f238daa141a7cddc94eb646f1e2332c30a5562d16ddc  contracts/src/ArcVault.sol
+19bdfca07d9a4c2055004acb364300baff83585436d94fd06bdc5358c820d55  contracts/src/libraries/ArcVaultTypes.sol
+25f73a539122d911e2bf0f3a7798e0bada299745f098e5e0be66a645dd40edea  contracts/src/libraries/ArcVaultErrors.sol
+43efe14a03d8b173d16c4de36d6545352423d0acac97fde8d59c6dbd64e288c8  contracts/src/interfaces/IArcVault.sol
+3acf83730f0208f6a61606124e9be76d73cbf84cc432a7a5fb1cfc2a6dff58b8  contracts/test/mocks/MockUSDC.sol
+```
+
+## Generated ABI
+
+```
+fcdc2747d1f5b8185dbb3117411216be9a3a4a90dcf3b21178196232209c0a50  packages/contracts/src/abi/ArcVault.json
+```
+
+## Foundry configuration
+
+```
+809610a80ccc55b683de4168a9e9ef3dc1eed92ca028fbbfdb49147e134f198e  contracts/foundry.toml
+```
+
+## Test source (for regression baseline)
+
+To be hashed in Part 2 before any test changes. Files (11):
+contracts/test/ArcVaultTestBase.sol, contracts/test/ToolchainCheck.t.sol,
+contracts/test/mocks/MockUSDC.sol, contracts/test/unit/ArcVault{AccessControl,Accounting,
+Creation,Deposit,Events,Fees,Pause,TimeBoundaries,Views,Withdrawal}.t.sol

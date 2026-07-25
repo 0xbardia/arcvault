@@ -1,0 +1,35 @@
+# ArcVault bytecode hashes (candidate baseline — captured during Part 1)
+
+Source artifact: contracts/out/ArcVault.sol/ArcVault.json (from Phase 4 `forge build`).
+
+## Runtime (deployed) bytecode
+
+```
+sha256: 15e96b7c972d3a573ad067e6f4bbe60de460f3dac011dfbb96155b47ed08710f
+length: 40160 hex chars (20080 bytes)
+```
+
+## Creation (init) bytecode
+
+```
+sha256: f0ab7c8c88aca7f21c03bb0d5889fe5bbe7f5e4732deb89b93cd2f08a47fb5a3
+length: 43006 hex chars (21503 bytes)
+```
+
+## Storage layout
+
+NOT present in the default `forge build` artifact. Part 2 must regenerate with
+`forge build --extra-output storage-layout` and hash the layout before/after any fix.
+
+## Compiler / settings (from foundry.toml, UNVERIFIED until Part 2 recompile)
+
+- solc_version: 0.8.28
+- evm_version: cancun
+- optimizer: false
+- via_ir: true
+- remappings: @openzeppelin/contracts/=node_modules/@openzeppelin/contracts/,
+  forge-std/=lib/forge-std/src/
+
+These hashes are historical evidence from the Phase 4 build. Part 2 MUST recompile from
+the frozen source and re-hash to confirm the baseline is reproducible before any
+security claim depends on it.
