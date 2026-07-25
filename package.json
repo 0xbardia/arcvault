@@ -34,7 +34,7 @@
   "devDependencies": {
     "@foundry-rs/anvil": "1.7.1",
     "@foundry-rs/forge": "1.7.1",
-    "prettier": "3.9.5"
+    "prettier": "3.9.6"
   },
   "pnpm": {
     "overrides": {
